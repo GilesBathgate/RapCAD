@@ -53,6 +53,9 @@ MainWindow::MainWindow(QWidget* parent) :
 	setTheme();
 
 	ui->setupUi(this);
+
+	applyThemeIcons();
+
 	const QIcon rapcadIcon(":/icons/rapcad-16x16.png");
 	setWindowIcon(rapcadIcon);
 	setupLayout();
@@ -75,6 +78,21 @@ MainWindow::MainWindow(QWidget* parent) :
 	ui->projectPage->setEnabled(false);
 	ui->toolBox->setCurrentIndex(1);
 
+}
+
+void MainWindow::applyThemeIcons()
+{
+	for (auto* action: findChildren<QAction*>()) {
+		const auto& icon=action->icon();
+		if (icon.isNull()) continue;
+
+		const QString symbolicName=icon.name()+QStringLiteral("-symbolic");
+		if (QIcon::hasThemeIcon(symbolicName))
+			action->setIcon(QIcon::fromTheme(symbolicName));
+	}
+
+	if (ui->actionCommit->icon().isNull())
+		ui->actionCommit->setIcon(QIcon::fromTheme("go-next-symbolic"));
 }
 
 MainWindow::~MainWindow()

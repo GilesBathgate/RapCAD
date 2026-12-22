@@ -856,7 +856,7 @@
   </action>
   <action name="actionShowBuiltins">
    <property name="icon">
-    <iconset theme="package">
+    <iconset theme="package-x-generic">
      <normaloff>.</normaloff>.</iconset>
    </property>
    <property name="text">

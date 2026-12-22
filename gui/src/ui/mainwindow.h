@@ -89,6 +89,7 @@ private slots:
 	void commitChanges();
 private:
 	void setTheme();
+	void applyThemeIcons();
 	void compileOrGenerate(bool generate);
 	void loadPreferences();
 	void savePreferences();
