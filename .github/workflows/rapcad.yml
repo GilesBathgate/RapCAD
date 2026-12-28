@@ -20,7 +20,7 @@ jobs:
             config: official
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
     - name: Create Qt Directory
       run: |
         sudo mkdir /usr/Qt
@@ -77,7 +77,7 @@ jobs:
       LIBGIT2_DIR: C:\libgit2-1.9.1\
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
     - name: Install Flex/Bison
       run: |
         choco install --no-progress -y winflexbison3
@@ -190,7 +190,7 @@ jobs:
             config: official
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
     - name: Create Qt Directory
       run: |
         sudo mkdir /opt/Qt

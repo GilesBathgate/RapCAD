@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
     - name: Create Qt Directory
       run: |
         sudo mkdir /usr/Qt
@@ -20,7 +20,7 @@ jobs:
     - name: Install Dependencies
       run: sudo apt-get install -y libboost-dev libboost-thread-dev libgmp-dev libmpfr-dev libglu1-mesa-dev libxkbcommon-x11-0 libxcb-cursor0 libreadline-dev libgit2-dev
     - name: Checkout CGAL
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         repository: CGAL/cgal
         path: cgal
