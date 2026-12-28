@@ -914,8 +914,9 @@ void MainWindow::sendToCAM()
 	}
 
 	auto& p=Preferences::getInstance();
-	const QString& command = p.getLaunchCommand();
-	if(command.isEmpty()) {
+	const QString& command=p.getLaunchCommand();
+	QStringList args=QProcess::splitCommand(command);
+	if(args.isEmpty()) {
 		QMessageBox::information(this,title, tr("No launch command set in preferences"));
 		return;
 	}
@@ -924,7 +925,7 @@ void MainWindow::sendToCAM()
 	const QString& fileTemplate=QDir::tempPath().append("%1%2_XXXXXX.3mf").arg(QDir::separator()).arg(info.baseName());
 	auto* file=new QTemporaryFile(fileTemplate);
 	if(!file->open()) {
-		QMessageBox::information(this,title, tr("Could not create tempory file"));
+		QMessageBox::information(this,title,tr("Could not create temporary file"));
 		delete file;
 		return;
 	}
@@ -932,7 +933,10 @@ void MainWindow::sendToCAM()
 
 	const QString& fileName=file->fileName();
 	worker->exportResult(fileName);
-	QProcess::startDetached(command,QStringList()<<fileName);
+
+	const QString program=args.takeFirst();
+	args.append(fileName);
+	QProcess::startDetached(program, args);
 }
 
 void MainWindow::tabChanged(int i)
